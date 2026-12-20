@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow - Kanban Workspace</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+
+  <header class="header">
+    <h1>TaskFlow</h1>
+    <p>Collaborative Sprint & Kanban Workspace</p>
+  </header>
+
+  <main>
+    <section class="add-task">
+      <h2>Add New Task</h2>
+
+      <form id="task-form">
+        <input
+          id="task-input"
+          type="text"
+          placeholder="Enter your task"
+          aria-label="Task name"
+          maxlength="100"
+          required
+        >
+
+        <select id="task-priority" aria-label="Task priority">
+          <option value="low">Low Priority</option>
+          <option value="medium">Medium Priority</option>
+          <option value="high">High Priority</option>
+        </select>
+
+        <button type="submit">Add Task</button>
+      </form>
+
+      <div class="tools">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search tasks..."
+          aria-label="Search tasks"
+        >
+
+        <button id="import-btn" type="button">
+          Import Sample Tasks
+        </button>
+      </div>
+
+      <p id="message" class="message"
+        role="status" aria-live="polite"></p>
+    </section>
+
+    <p class="hint">
+      Drag tasks between columns or use the Move buttons.
+    </p>
+
+    <section id="board" class="board" aria-label="Kanban board">
+
+      <div class="column" data-status="todo">
+        <h2>To Do (<span class="task-count">0</span>)</h2>
+        <div class="task-list"></div>
+      </div>
+
+      <div class="column" data-status="doing">
+        <h2>In Progress (<span class="task-count">0</span>)</h2>
+        <div class="task-list"></div>
+      </div>
+
+      <div class="column" data-status="done">
+        <h2>Done (<span class="task-count">0</span>)</h2>
+        <div class="task-list"></div>
+      </div>
+
+    </section>
+  </main>
+
+</body>
+</html>
